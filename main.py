@@ -1,5 +1,10 @@
 #### Fonctions secondaires
-
+"""
+Cet exercice est la continuité d'un exercice précédent sur les suites de Syracuse dans lequel
+vous retrouverez la définition des grandeurs caractéristiques utilisées dans cet exercice.
+Précédemment, les valeurs de la suite étaient calculées à la volée sans mémorisation.
+L'objectif est ici de les stocker dans une liste pour post traitement.
+"""
 
 # imports
 from plotly.graph_objects import Scatter, Figure
@@ -32,8 +37,13 @@ def syracuse_l(n):
         list: la suite de Syracuse de source n
     """
 
-    # votre code ici 
-    l = [ ]
+    l = [n]
+    while n > 1:
+        if n % 2 == 0:
+            n = n //2
+        else:
+            n = n * 3 + 1
+        l.append(n)
     return l
 
 def temps_de_vol(l):
@@ -45,11 +55,8 @@ def temps_de_vol(l):
     Returns:
         int: le temps de vol
     """
-    
-    # votre code ici
 
-    n = 0
-    return n
+    return len(l)-1
 
 def temps_de_vol_en_altitude(l):
     """Retourne le temps de vol en altitude d'une suite de Syracuse
@@ -61,10 +68,11 @@ def temps_de_vol_en_altitude(l):
         int: le temps de vol en altitude
     """
 
-    # votre code ici
-
-    n = 0
-    return n
+    e_init = l[0]
+    for i, e in enumerate(l[1:]):
+        if e <= e_init:
+            return i
+    return len(l)-1
 
 
 def altitude_maximale(l):
@@ -76,15 +84,11 @@ def altitude_maximale(l):
     Returns:
         int: l'altitude maximale
     """
-    
-    # votre code ici
-    
-    n = 0
-    return n
+
+    return max(l)
 
 
 #### Fonction principale
-
 
 def main():
 
